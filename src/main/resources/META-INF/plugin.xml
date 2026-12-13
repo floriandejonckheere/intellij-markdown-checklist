@@ -1,0 +1,23 @@
+<idea-plugin>
+    <id>be.floriandejonckheere.markdown-checklist</id>
+    <name>Markdown Checklist Dimmer</name>
+    <vendor>Florian Dejonckheere</vendor>
+    <description><![CDATA[
+        Dims checked-off items (<code>- [x]</code>) in Markdown checklists so the open
+        items (<code>- [ ]</code>) stand out. The dimming opacity or a fixed color can be
+        configured under <b>Settings | Tools | Markdown Checklist</b>.
+    ]]></description>
+
+    <depends>com.intellij.modules.platform</depends>
+    <depends>org.intellij.plugins.markdown</depends>
+
+    <extensions defaultExtensionNs="com.intellij">
+        <applicationService serviceImplementation="be.floriandejonckheere.markdownchecklist.ChecklistSettings"/>
+        <applicationConfigurable parentId="tools"
+                                 instance="be.floriandejonckheere.markdownchecklist.ChecklistConfigurable"
+                                 id="be.floriandejonckheere.markdownchecklist"
+                                 displayName="Markdown Checklist"/>
+        <annotator language="Markdown"
+                   implementationClass="be.floriandejonckheere.markdownchecklist.CheckedItemAnnotator"/>
+    </extensions>
+</idea-plugin>
